@@ -26,18 +26,18 @@ class CartService extends GetxService {
   // accept non-null ProductModel (price now required)
   void addToCart(ProductModel product) {
     cartItems.add(product);
-    _updateTotal();
+    updateTotal();
   }
 
   void removeFromCart(ProductModel product) {
     cartItems.remove(product);
-    _updateTotal();
+    updateTotal();
   }
 
-  void _updateTotal() {
+  void updateTotal() {
     totalAmount.value = cartItems.fold<double>(
       0.0,
-      (sum, item) => sum + (item.price ?? 0.0),
+      (sum, item) => sum + (item.price),
     );
   }
 

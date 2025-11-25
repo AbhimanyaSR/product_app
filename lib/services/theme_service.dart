@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ThemeService {
-  final _key = 'isDarkMode';
+  final key = 'isDarkMode';
 
   bool _loadThemeFromStorage() => Get.isDarkMode;
 

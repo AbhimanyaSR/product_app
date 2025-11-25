@@ -13,8 +13,6 @@ class ProductTile extends StatelessWidget {
     return Card(
       child: InkWell(
         onTap: () {
-          if (product == null)
-            return; 
           final cart = Get.isRegistered<CartCon>()
               ? Get.find<CartCon>()
               : Get.put(CartCon());
@@ -22,8 +20,7 @@ class ProductTile extends StatelessWidget {
         },
         child: Column(
           children: [
-            Text(product.title ?? ''),
-            Text('\$${product.price ?? 0.0}'),
+            Text(product.title), Text('\$${product.price}'),
           ],
         ),
       ),

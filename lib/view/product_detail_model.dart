@@ -35,7 +35,7 @@ class ProductDetailModel extends StatelessWidget {
           children: [
             Text("product.title", style: TextStyle(fontSize: 20)),
             SizedBox(height: 10),
-            Text('\$${product?.price}', style: TextStyle(fontSize: 20)),
+            Text('\$${product.price}', style: TextStyle(fontSize: 20)),
             SizedBox(height: 10),
             ElevatedButton(
               onPressed: () {
