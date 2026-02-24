@@ -51,8 +51,11 @@ class _CheckoutViewState extends State<CheckoutView> {
       'Payment Successful',
       'Payment ID: ${response.paymentId}',
       snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Colors.green,
+      backgroundColor: Colors.green.shade800,
       colorText: Colors.white,
+      borderRadius: 15,
+      margin: const EdgeInsets.all(16),
+      icon: const Icon(Icons.check_circle, color: Colors.white),
     );
 
     // Navigate to product page
@@ -64,8 +67,11 @@ class _CheckoutViewState extends State<CheckoutView> {
       'Payment Failed',
       'Error: ${response.message}',
       snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Colors.red,
+      backgroundColor: Colors.red.shade800,
       colorText: Colors.white,
+      borderRadius: 15,
+      margin: const EdgeInsets.all(16),
+      icon: const Icon(Icons.error, color: Colors.white),
     );
   }
 
@@ -74,46 +80,132 @@ class _CheckoutViewState extends State<CheckoutView> {
       'External Wallet',
       'Wallet: ${response.walletName}',
       snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Colors.orange,
+      backgroundColor: Colors.orange.shade800,
       colorText: Colors.white,
+      borderRadius: 15,
+      margin: const EdgeInsets.all(16),
+      icon: const Icon(Icons.account_balance_wallet, color: Colors.white),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Scaffold(
-      appBar: AppBar(title: const Text("Checkout view")),
+      backgroundColor: theme.scaffoldBackgroundColor,
+      appBar: AppBar(
+        title: const Text(
+          "Checkout",
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        centerTitle: true,
+        iconTheme: theme.iconTheme,
+        foregroundColor: theme.textTheme.bodyLarge?.color,
+      ),
       body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Text('Thanks for purchasing', style: TextStyle(fontSize: 24)),
-            const SizedBox(height: 20),
+        child: Padding(
+          padding: const EdgeInsets.all(24.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              // Success Graphic
+              Container(
+                width: 150,
+                height: 150,
+                decoration: BoxDecoration(
+                  color: Colors.green.withOpacity(0.1),
+                  shape: BoxShape.circle,
+                ),
+                child: const Center(
+                  child: Icon(
+                    Icons.check_circle_outline,
+                    size: 100,
+                    color: Colors.green,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 40),
 
-            // Razorpay Payment Button
-            ElevatedButton(
-              onPressed: startPayment,
-              child: const Text("Pay with Razorpay"),
-            ),
+              const Text(
+                'Complete Your Order',
+                style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 10),
+              Text(
+                'Choose your preferred payment method to proceed securely.',
+                style: TextStyle(fontSize: 16, color: Colors.grey.shade600),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 50),
 
-            const SizedBox(height: 10),
+              // Razorpay Payment Button
+              SizedBox(
+                width: double.infinity,
+                height: 60,
+                child: ElevatedButton.icon(
+                  onPressed: startPayment,
+                  icon: const Icon(Icons.payment, size: 24),
+                  label: const Text(
+                    "Pay with Razorpay",
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 1.1,
+                    ),
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: theme.primaryColor,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    elevation: 5,
+                    shadowColor: theme.primaryColor.withOpacity(0.5),
+                  ),
+                ),
+              ),
 
-            // Place Order Button (fallback)
-            ElevatedButton(
-              onPressed: () {
-                Get.snackbar(
-                  'Order Completed',
-                  'Order successfully completed',
-                  snackPosition: SnackPosition.BOTTOM,
-                  duration: const Duration(seconds: 3),
-                  backgroundColor: Colors.green,
-                  colorText: Colors.white,
-                );
-                Get.offAllNamed('/product');
-              },
-              child: const Text('Place Order (Without Payment)'),
-            ),
-          ],
+              const SizedBox(height: 20),
+
+              // Place Order Button (fallback)
+              SizedBox(
+                width: double.infinity,
+                height: 60,
+                child: OutlinedButton.icon(
+                  onPressed: () {
+                    Get.snackbar(
+                      'Order Completed',
+                      'Order successfully completed',
+                      snackPosition: SnackPosition.TOP,
+                      duration: const Duration(seconds: 3),
+                      backgroundColor: Colors.green.shade600,
+                      colorText: Colors.white,
+                      borderRadius: 15,
+                      margin: const EdgeInsets.all(16),
+                      icon: const Icon(Icons.check_circle, color: Colors.white),
+                    );
+                    Get.offAllNamed('/product');
+                  },
+                  icon: const Icon(Icons.local_shipping_outlined, size: 24),
+                  label: const Text(
+                    'Place Order (Without Payment)',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                  ),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: theme.primaryColor,
+                    side: BorderSide(color: theme.primaryColor, width: 2),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
