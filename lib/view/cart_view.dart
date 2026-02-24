@@ -13,8 +13,8 @@ class CartView extends StatelessWidget {
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        title: const Text(
-          'My Cart',
+      title: Text(
+          'my_cart'.tr,
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
         backgroundColor: Colors.transparent,
@@ -39,7 +39,7 @@ class CartView extends StatelessWidget {
                       ),
                       const SizedBox(height: 20),
                       Text(
-                        'Your cart is empty',
+                        'cart_empty'.tr,
                         style: TextStyle(
                           fontSize: 18,
                           color: Colors.grey.shade600,
@@ -60,7 +60,7 @@ class CartView extends StatelessWidget {
                             vertical: 12,
                           ),
                         ),
-                        child: const Text('Start Shopping'),
+                        child: Text('start_shopping'.tr),
                       ),
                     ],
                   ),

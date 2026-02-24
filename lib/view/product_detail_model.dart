@@ -9,8 +9,17 @@ class ProductDetailModel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ProductModel product = Get.arguments;
+    final ProductModel? product = Get.arguments;
     final theme = Theme.of(context);
+
+    if (product == null) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Error')),
+        body: const Center(
+          child: Text('Product details not found. Please try again.'),
+        ),
+      );
+    }
 
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,

@@ -18,18 +18,20 @@ class ProductsView extends StatelessWidget {
         backgroundColor: Colors.transparent,
         foregroundColor: Theme.of(context).colorScheme.onSurface,
         title: Text(
-          "Products ".tr,
+          'product_list'.tr,
           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 24),
         ),
         actions: [
           IconButton(
             onPressed: () {
-              if (Get.locale == const Locale('en', 'US')) {
-                Get.updateLocale(const Locale('es', 'US'));
+              var currentLang = Get.locale?.languageCode ?? 'en';
+              log("Current Language is: $currentLang");
+              if (currentLang == 'en') {
+                Get.updateLocale(const Locale('ml'));
+                log("Switching to Malayalam");
               } else {
-                Get.updateLocale(
-                  const Locale('en', 'US'),
-                ); // Fixed: toggle back to en
+                Get.updateLocale(const Locale('en'));
+                log("Switching to English");
               }
             },
             icon: const Icon(Icons.language),
